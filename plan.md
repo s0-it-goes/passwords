@@ -19,6 +19,7 @@
 Чтобы потом не было мучительной склейки, договоритесь об интерфейсе и положите его в заголовочные файлы:
 
 c
+```
 // crypto.h
 void caesar_encrypt(char *s, int shift);
 void caesar_decrypt(char *s, int shift);
@@ -37,7 +38,7 @@ int  password_strength(const char *pwd);    // 0..100
 // ui.h
 void print_table(const Entry *arr, int n);  // пароли как ***
 int  find_by_service(const Entry *arr, int n, const char *name);
-
+```
 Структуру Entry и сигнатуры зафиксируйте сразу. Остальное внутри модулей каждый пишет как хочет. Заглушки (stub) с этими сигнатурами позволят обоим компилировать проект с первого дня.
 
 Оценка времени
