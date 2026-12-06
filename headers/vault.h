@@ -1,3 +1,6 @@
+#ifndef VAULT_H
+#define VAULT_H
+
 #define FIELD_LEN   64
 #define MAX_ENTRIES 100
 
@@ -19,3 +22,5 @@ int vault_exists(void);
 
 // 1 если строку можно хранить (непустая, влезает в поле, нет ';' '\n' '\r'), иначе 0
 int vault_field_ok(const char *s);
+
+#endif
