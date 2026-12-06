@@ -31,8 +31,6 @@ static bool has(const char *pwd, const char *compared) // вспомогател
     // проверяет, есть ли цифры/спец.символы в пароле
     for(int i = 0; i < strlen(pwd); i++)
     {
-        bool flag = false;
-
         for(int j = 0; j < strlen(compared); j++)
         {
             if (pwd[i] == compared[j])
