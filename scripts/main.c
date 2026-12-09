@@ -28,7 +28,7 @@ static void read_line(const char *prompt, char *out, size_t size)
         out[len - 1] = '\0';
     else
     {
-        int c;                               // не влезло: выбросить остаток строки
+        int c; // не влезло: выбросить остаток строки
         while ((c = getchar()) != '\n' && c != EOF)
             ;
     }
@@ -36,22 +36,30 @@ static void read_line(const char *prompt, char *out, size_t size)
 
 static void read_hidden(const char *prompt, char *out, size_t size)
 {
+    /*
+    печатает приглашение, читает строку через fgets (не больше size - 1 символов), 
+    убирает '\n' в конце, а если ввод не влез, выбрасывает остаток из stdin. 
+    При конце ввода (Ctrl+D) кладёт в out пустую строку.
+    */
+   
     struct termios old, hidden;
 
     if (tcgetattr(STDIN_FILENO, &old) != 0)  // не терминал: читаем как обычно
+    // сохраняет текущие настройки терминала в old. 
+    // Если вызов вернул ошибку, ввод идёт не с терминала (пайп или файл), и функция просто вызывает read_line.
     {
         read_line(prompt, out, size);
         return;
     }
 
     hidden = old;
-    hidden.c_lflag &= ~ECHO;
-    tcsetattr(STDIN_FILENO, TCSANOW, &hidden);
+    hidden.c_lflag &= ~ECHO; // копирует настройки и сбрасывает флаг эха
+    tcsetattr(STDIN_FILENO, TCSANOW, &hidden); // применяет настройки: символы перестают отображаться
 
-    read_line(prompt, out, size);
+    read_line(prompt, out, size); // читает пароль как обычную строку 
 
-    tcsetattr(STDIN_FILENO, TCSANOW, &old);
-    printf("\n");
+    tcsetattr(STDIN_FILENO, TCSANOW, &old); // возвращает эхо обратно
+    printf("\n"); // переводит строку: Enter при выключенном эхе курсор вниз не двигает.
 }
 
 static int ask_yes(const char *prompt)
